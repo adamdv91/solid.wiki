@@ -14,7 +14,9 @@ Initialize the Solid sdk by calling;
 
 Once this is done, a developer should be able to start using the requests to grab information.
 
-`solidSdk.getCities(new SolidCallback<List<City>>() {
+```
+ArrayList<City> city = new ArrayList<>();
+solidSdk.getCities(new SolidCallback<List<City>>() {
 
             @Override
             public void onSuccess(List<City> data) {
@@ -27,4 +29,4 @@ Once this is done, a developer should be able to start using the requests to gra
             public void onFailure(Throwable t) {
 
             }
-        });`
+        });```
