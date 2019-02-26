@@ -9,8 +9,6 @@ The Solid sdk is a library created to grab a few cities based in South Africa, w
 
 # **Development Setup**
 
-Before you can use the solidSDK, you will need a strong knowledge on Arrays and forloops to navigate through the responses.
-
 Initialize the Solid sdk by calling;
 `SolidSDK solidSdk = new SolidSDK.Builder().build();`
 
@@ -19,14 +17,12 @@ Initialize the Solid sdk by calling;
 Once this is done, a developer should be able to start using the requests to grab information.
 
 ```
-ArrayList<City> city = new ArrayList<>();
 solidSdk.getCities(new SolidCallback<List<City>>() {
 
             @Override
             public void onSuccess(List<City> data) {
-                city.addAll(data);
-
-                Add city to spinner or RecyclerView
+                
+                //Add city response to spinner, RecyclerView or Array
             }
 
             @Override
@@ -38,16 +34,14 @@ solidSdk.getCities(new SolidCallback<List<City>>() {
 
 ### **Get Malls**
 
-Once you have the Cities saved to an array, you can now access what you need. For example;
+To get all the malls you will need to do this; 
 
 ```
-ArrayList<Mall> mall = new ArrayList<>();
-solidSdk.getMalls(city.get(0).getId(), new SolidCallback<List<Mall>>() {
+solidSdk.getMalls(1, new SolidCallback<List<Mall>>() {
             @Override
             public void onSuccess(List<Mall> data) {                
-                mall.addAll(data);       
-
-                //Add mall to spinner or RecyclerView
+              
+                //Add mall to spinner, RecyclerView or Array
             }
 
             @Override
@@ -55,21 +49,18 @@ solidSdk.getMalls(city.get(0).getId(), new SolidCallback<List<Mall>>() {
             }
         });
 ```
-This will get all the malls in the first instance of the array City
+This will grab all the malls, based on the city's id you requested.
 
 ### **Get Shops**
 
 To grab all the shops per mall, a developer will need to add this;
 
 ```
-ArrayList<Shop> shops = new ArrayList<>();
-solidSdk.getShops(mall.get(0).getId(), new SolidCallback<List<Shop>>() {
+solidSdk.getShops(1, new SolidCallback<List<Shop>>() {
             @Override
             public void onSuccess(List<Shop> data) {
-                shops.clear();
-                shops.addAll(data);
-
-                //Add shops to spinner or RecyclerView
+                
+                //Add shops to spinner, RecyclerView or Array
 
             }
 
@@ -83,14 +74,11 @@ solidSdk.getShops(mall.get(0).getId(), new SolidCallback<List<Shop>>() {
 They can also grab each shop that is found per city;
 
 ```
-ArrayList<Shop> shops = new ArrayList<>();
-solidSdk.getShopsForCity(city.get(0).getId(), new SolidCallback<List<Shop>>() {
+solidSdk.getShopsForCity(1, new SolidCallback<List<Shop>>() {
             @Override
             public void onSuccess(List<Shop> data) {
-                shops.clear();
-                shops.addAll(data);
-
-                //Add shops to spinner or RecyclerView
+                
+              //Add shops to spinner, RecyclerView or Array
             }
 
             @Override
@@ -99,7 +87,7 @@ solidSdk.getShopsForCity(city.get(0).getId(), new SolidCallback<List<Shop>>() {
             }
         });
 ```
-This will grab each shop based on the first instance of the Array.
+This will grab each shop based on what you have set the city id to.
 
 ### **Getting single value results**
 
