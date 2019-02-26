@@ -9,6 +9,12 @@ The Solid sdk is a library created to grab a few cities based in South Africa, w
 
 # **Development Setup**
 
+Please note; This sdk requires internet access at all times, there is currently no offline mode. The developer will need to add this line to their manifest;
+
+`<uses-permission android:name="android.permission.INTERNET" />`
+
+Once this is done, you can now start to implement the sdk
+
 Initialize the Solid sdk by calling;
 `SolidSDK solidSdk = new SolidSDK.Builder().build();`
 
@@ -146,3 +152,7 @@ solidSdk.getShop(1, 1, new SolidCallback<Shop>() {
         });
 ```
 We will grab the mallId first, so the mallId=1 and then the shopId next, shopId=1. This will grab the particular shop, based in a particular mall, for the developer to display. 
+
+# **Ending off**
+
+The SDK gives the developer full range of what he wishes to do with each response, whether it is to display in a recyclerView, spinner or just an arrayList and print a string is up to them.
