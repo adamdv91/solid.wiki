@@ -36,6 +36,8 @@ solidSdk.getCities(new SolidCallback<List<City>>() {
 
 To the get the malls in a specific city, pass the cityId to getMalls(). The result in the callback will be a list of all malls that exist in that city. If no malls exist, an exception will be returned on onFailure
 
+For instance, to request the Malls for a city with the ID 1, do the following:
+
 ```
 solidSdk.getMalls(1, new SolidCallback<List<Mall>>() {
             @Override
@@ -53,6 +55,8 @@ solidSdk.getMalls(1, new SolidCallback<List<Mall>>() {
 ### **Get Shops**
 
 To the get the shops in a specific mall, pass the mallId to getShops(). The result in the callback will be a list of all shops that exist in that mall. If no shops exist, an exception will be returned on onFailure
+
+For instance, to request the Shops for a mall with the ID 1, do the following:
 
 ```
 solidSdk.getShops(1, new SolidCallback<List<Shop>>() {
