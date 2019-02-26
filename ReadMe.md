@@ -22,7 +22,7 @@ solidSdk.getCities(new SolidCallback<List<City>>() {
             @Override
             public void onSuccess(List<City> data) {
                 
-                //Add city response to spinner, RecyclerView or Array
+                
             }
 
             @Override
@@ -41,7 +41,7 @@ solidSdk.getMalls(1, new SolidCallback<List<Mall>>() {
             @Override
             public void onSuccess(List<Mall> data) {                
               
-                //Add mall to spinner, RecyclerView or Array
+                
             }
 
             @Override
@@ -60,7 +60,7 @@ solidSdk.getShops(1, new SolidCallback<List<Shop>>() {
             @Override
             public void onSuccess(List<Shop> data) {
                 
-                //Add shops to spinner, RecyclerView or Array
+                
 
             }
 
@@ -78,7 +78,7 @@ solidSdk.getShopsForCity(1, new SolidCallback<List<Shop>>() {
             @Override
             public void onSuccess(List<Shop> data) {
                 
-              //Add shops to spinner, RecyclerView or Array
+              
             }
 
             @Override
